@@ -3,9 +3,10 @@ import Icon from './Icon.jsx';
 import { profile } from '../data.js';
 
 const links = [
-  ['education', 'Education'],
+  ['about', 'About'],
   ['experience', 'Experience'],
   ['projects', 'Projects'],
+  ['education', 'Education'],
   ['skills', 'Skills'],
   ['certificates', 'Certificates'],
   ['contact', 'Contact'],

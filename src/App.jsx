@@ -7,7 +7,7 @@ import { LogoFull } from './components/Logo.jsx';
 import ContactForm from './components/ContactForm.jsx';
 import Certificates from './components/Certificates.jsx';
 import {
-  profile, education, experience, projects, skills, softSkills,
+  profile, about, education, experience, projects, skills, softSkills,
   languages, interests,
 } from './data.js';
 
@@ -37,18 +37,20 @@ export default function App() {
       <main>
         <Hero />
 
-        <Section id="education" index="01" title="Education">
-          <article className="card feature">
-            <div>
-              <p className="label">{education.level} · {education.period}</p>
-              <h3>{education.degree}</h3>
-              <p className="muted">{education.school}</p>
+        <Section id="about" index="01" title="About">
+          <div className="about">
+            <div className="about-text">
+              {about.paragraphs.map(p => <p key={p}>{p}</p>)}
             </div>
-            <div className="feature-side">
-              <p className="label">Graduation project</p>
-              <p>{education.project}</p>
-            </div>
-          </article>
+            <ul className="highlights">
+              {about.highlights.map(h => (
+                <li key={h.value} className="card">
+                  <strong>{h.value}</strong>
+                  <span className="muted">{h.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </Section>
 
         <Section id="experience" index="02" title="Experience">
@@ -73,13 +75,33 @@ export default function App() {
                 <p className="label">{p.org}</p>
                 <h3>{p.name}</h3>
                 <p className="muted">{p.text}</p>
+                {p.metrics && (
+                  <dl className="metrics">
+                    {p.metrics.map(([v, l]) => <div key={l}><dt>{l}</dt><dd>{v}</dd></div>)}
+                  </dl>
+                )}
+                {p.tags && <ul className="tags">{p.tags.map(t => <li key={t}>{t}</li>)}</ul>}
                 {p.url && <a className="project-link" href={p.url} target="_blank" rel="noopener noreferrer">{p.url.includes('github.com') ? 'View on GitHub' : p.url.replace(/^https:\/\/|\/$/g, '')} <Icon name="external" size={14} /></a>}
               </article>
             ))}
           </div>
         </Section>
 
-        <Section id="skills" index="04" title="Skills">
+        <Section id="education" index="04" title="Education">
+          <article className="card feature">
+            <div>
+              <p className="label">{education.level} · {education.period}</p>
+              <h3>{education.degree}</h3>
+              <p className="muted">{education.school}</p>
+            </div>
+            <div className="feature-side">
+              <p className="label">Graduation project</p>
+              <p>{education.project}</p>
+            </div>
+          </article>
+        </Section>
+
+        <Section id="skills" index="05" title="Skills">
           <div className="skills">
             {skills.map(group => (
               <article key={group.title} className="card">
@@ -94,13 +116,13 @@ export default function App() {
           <p className="soft">+ {softSkills.join(' · ')}</p>
         </Section>
 
-        <Section id="certificates" index="05" title="Certificates">
+        <Section id="certificates" index="06" title="Certificates">
           <Certificates />
         </Section>
 
         <Section className="two-col">
           <div>
-            <header className="section-head"><span className="idx">06</span><h2>Languages</h2><span className="rule" /></header>
+            <header className="section-head"><span className="idx">07</span><h2>Languages</h2><span className="rule" /></header>
             <div className="card langs">
               {languages.map(l => (
                 <div key={l.name}>
@@ -111,7 +133,7 @@ export default function App() {
             </div>
           </div>
           <div>
-            <header className="section-head"><span className="idx">07</span><h2>Interests</h2><span className="rule" /></header>
+            <header className="section-head"><span className="idx">08</span><h2>Interests</h2><span className="rule" /></header>
             <ul className="tags big">
               {interests.map(i => <li key={i}>{i}</li>)}
             </ul>
@@ -123,8 +145,8 @@ export default function App() {
             <div className="grid-bg" aria-hidden="true" />
             <div className="contact-intro">
               <p className="label">Contact</p>
-              <h2>Let's build something reliable.</h2>
-              <p className="muted">Open to roles in automation, data center infrastructure and design. Send a message here or reach me directly.</p>
+              <h2>Let's work together.</h2>
+              <p className="muted">Open to roles in AI, machine learning, data science and automation, and to training opportunities. Send a message here or reach me directly.</p>
               <div className="contact-links">
                 <a href={`mailto:${profile.email}`}><Icon name="mail" size={18} />{profile.email}</a>
                 <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={18} />LinkedIn</a>
@@ -139,6 +161,11 @@ export default function App() {
 
       <footer className="wrap footer">
         <LogoFull className="logo-full" />
+        <nav className="footer-links" aria-label="Profiles">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </nav>
         <p>© {new Date().getFullYear()} {profile.name}</p>
       </footer>
     </>

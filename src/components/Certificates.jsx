@@ -12,7 +12,15 @@ const fmtDate = (iso, precision) =>
 
 // Only follow links we expect: files in the certificates bucket and https verify pages.
 // ?v= changes when a certificate is updated, so browsers drop a cached old file.
-const safeFile = (p, v) => (p && /^certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/.test(p) ? storageUrl(`${p}?v=${v}`) : null);
+// Newer certificates can ship with the site under assets/certificates/ instead.
+const LOCAL = /^assets\/certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/;
+const safeFile = (p, v) => {
+  if (p && LOCAL.test(p)) return `${p}?v=${v}`;
+  return p && /^certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/.test(p) ? storageUrl(`${p}?v=${v}`) : null;
+};
+const thumbUrl = c => (LOCAL.test(c.file_path || '')
+  ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`
+  : storageUrl(`certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`));
 const safeUrl = u => (u && /^https:\/\//.test(u) ? u : null);
 
 export default function Certificates() {
@@ -49,7 +57,7 @@ export default function Certificates() {
           return (
             <li key={c.slug} className="cert-card">
               <a className="thumb" href={file || undefined} target="_blank" rel="noopener noreferrer" tabIndex={file ? 0 : -1}>
-                <img src={storageUrl(`certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`)} alt="" loading="lazy" width="480" height="340" />
+                <img src={thumbUrl(c)} alt="" loading="lazy" width="480" height="340" />
                 <span className="cat">{c.category}</span>
               </a>
               <div className="cert-body">
