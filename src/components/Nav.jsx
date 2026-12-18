@@ -3,12 +3,11 @@ import Icon from './Icon.jsx';
 import { profile } from '../data.js';
 
 const links = [
-  ['about', 'About'],
+  ['services', 'Services'],
+  ['work', 'Work'],
   ['experience', 'Experience'],
-  ['projects', 'Projects'],
-  ['education', 'Education'],
-  ['skills', 'Skills'],
-  ['certificates', 'Certificates'],
+  ['about', 'About'],
+  ['certificates', 'Credentials'],
   ['contact', 'Contact'],
 ];
 

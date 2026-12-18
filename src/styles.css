@@ -136,7 +136,9 @@ img { max-width: 100%; display: block; }
 }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 20%, transparent); animation: pulse 2s infinite; }
 @keyframes pulse { 50% { box-shadow: 0 0 0 7px color-mix(in srgb, var(--ok) 0%, transparent); } }
-.hero h1 { font-size: clamp(40px, 6vw, 68px); font-weight: 900; margin: 22px 0 18px; letter-spacing: -0.02em; }
+.hero-name { margin: 22px 0 10px; font-size: 18px; font-weight: 700; color: var(--text); }
+.hero-title { color: var(--muted); font-weight: 500; }
+.hero h1 { font-size: clamp(34px, 4.6vw, 54px); font-weight: 900; margin: 0 0 18px; letter-spacing: -0.02em; line-height: 1.1; }
 .accent-text {
   background: linear-gradient(90deg, var(--accent), var(--navy-2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -367,3 +369,18 @@ button, input, textarea, select { font-family: inherit; }
   .nav-cta { display: none; }
   .cert-grid { grid-template-columns: 1fr; }
 }
+
+/* Services */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.services h3 { margin: 4px 0 8px; font-size: 19px; }
+.services .muted { font-size: 15px; }
+.checks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; font-weight: 500; }
+.checks li { display: flex; align-items: center; gap: 8px; }
+.checks svg { color: var(--accent); flex: none; }
+.problem { margin: 6px 0 8px; font-size: 15px; }
+.problem strong { display: inline-block; margin-right: 8px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+.edu { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center; }
+.edu-project strong { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+@media (max-width: 960px) { .services { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 800px) { .edu { grid-template-columns: 1fr; gap: 12px; } }
+@media (max-width: 520px) { .services { grid-template-columns: 1fr; } }
