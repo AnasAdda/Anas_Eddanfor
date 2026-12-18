@@ -12,12 +12,14 @@ const fmtDate = (iso, precision) =>
 // Certificate files ship with the site under assets/certificates/. Older database rows
 // still say certificates/<file> (the retired storage bucket), so map those here too.
 // Only follow links we expect; ?v= changes when a certificate is updated, so browsers drop a cached old file.
+// Bump FILES_REV whenever a certificate file is replaced under the same name.
+const FILES_REV = '2026-12-18';
 const LOCAL = /^assets\/certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/;
 const safeFile = (p, v) => {
   const local = (p || '').replace(/^certificates\//, 'assets/certificates/');
-  return LOCAL.test(local) ? `${local}?v=${v}` : null;
+  return LOCAL.test(local) ? `${local}?v=${v}-${FILES_REV}` : null;
 };
-const thumbUrl = c => (/^[a-z0-9-]+$/.test(c.slug) ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}` : '');
+const thumbUrl = c => (/^[a-z0-9-]+$/.test(c.slug) ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}-${FILES_REV}` : '');
 const safeUrl = u => (u && /^https:\/\//.test(u) ? u : null);
 
 export default function Certificates() {
