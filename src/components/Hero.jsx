@@ -11,14 +11,16 @@ export default function Hero() {
       <div className="glow" aria-hidden="true" />
       <div className="wrap hero-inner">
         <div className="hero-text">
-          <p className="status"><span className="dot" />Available for opportunities · {profile.location}</p>
-          <h1>{first} {rest.join(' ')} <span className="accent-text">{last}</span></h1>
+          <p className="status"><span className="dot" />{profile.status} · {profile.location}</p>
+          <p className="hero-name">{first} {rest.join(' ')} <span className="accent-text">{last}</span> <span className="hero-title">· {profile.title}</span></p>
+          <h1>{profile.headline}</h1>
           <p className="lead">{profile.intro}</p>
           <ul className="roles">
             {profile.roles.map(r => <li key={r}>{r}</li>)}
           </ul>
           <div className="cta">
-            <a className="btn primary" href="#contact"><Icon name="mail" size={18} />Get in touch</a>
+            <a className="btn primary" href="#contact"><Icon name="mail" size={18} />Let's talk</a>
+            <a className="btn" href="#work">See my work</a>
             <a className="btn" href={profile.cv} download="Anas_Eddanfor_CV.pdf">Download CV <Icon name="arrow" size={16} /></a>
           </div>
         </div>

@@ -1,18 +1,23 @@
 import { useMemo, useState } from 'react';
 import useCertificates from '../lib/useCertificates.js';
 import Icon from './Icon.jsx';
-import { storageUrl } from '../lib/supabase.js';
 
-const CATEGORIES = ['All', 'AI & Data', 'Cloud & Infrastructure', 'Networking', 'Programming', 'Engineering', 'Language'];
+const CATEGORIES = ['All', 'AI & Data', 'Cloud & Infrastructure', 'Networking', 'Programming', 'Project Management', 'Engineering', 'Language'];
 
 const fmtDate = (iso, precision) =>
   precision === 'year'
     ? iso.slice(0, 4)
     : new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
-// Only follow links we expect: files in the certificates bucket and https verify pages.
-// ?v= changes when a certificate is updated, so browsers drop a cached old file.
-const safeFile = (p, v) => (p && /^certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/.test(p) ? storageUrl(`${p}?v=${v}`) : null);
+// Certificate files ship with the site under assets/certificates/. Older database rows
+// still say certificates/<file> (the retired storage bucket), so map those here too.
+// Only follow links we expect; ?v= changes when a certificate is updated, so browsers drop a cached old file.
+const LOCAL = /^assets\/certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/;
+const safeFile = (p, v) => {
+  const local = (p || '').replace(/^certificates\//, 'assets/certificates/');
+  return LOCAL.test(local) ? `${local}?v=${v}` : null;
+};
+const thumbUrl = c => (/^[a-z0-9-]+$/.test(c.slug) ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}` : '');
 const safeUrl = u => (u && /^https:\/\//.test(u) ? u : null);
 
 export default function Certificates() {
@@ -49,7 +54,7 @@ export default function Certificates() {
           return (
             <li key={c.slug} className="cert-card">
               <a className="thumb" href={file || undefined} target="_blank" rel="noopener noreferrer" tabIndex={file ? 0 : -1}>
-                <img src={storageUrl(`certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`)} alt="" loading="lazy" width="480" height="340" />
+                <img src={thumbUrl(c)} alt="" loading="lazy" width="480" height="340" />
                 <span className="cat">{c.category}</span>
               </a>
               <div className="cert-body">
