@@ -7,6 +7,7 @@ export const profile = {
   linkedin: 'https://www.linkedin.com/in/anas-eddanfor-bb068420b/',
   github: 'https://github.com/AnasAdda',
   cv: 'assets/Anas_Eddanfor_CV.pdf',
+  cvAr: 'assets/Anas_Eddanfor_CV_AR.pdf',
   photo: 'assets/profile-2026-10.jpg',
   heroBg: 'assets/hero-bg.jpg',
   status: 'Open to AI, data and automation roles',
