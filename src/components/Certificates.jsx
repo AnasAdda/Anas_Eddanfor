@@ -3,7 +3,7 @@ import useCertificates from '../lib/useCertificates.js';
 import Icon from './Icon.jsx';
 import { storageUrl } from '../lib/supabase.js';
 
-const CATEGORIES = ['All', 'AI & Data', 'Cloud & Infrastructure', 'Networking', 'Programming', 'Engineering', 'Language'];
+const CATEGORIES = ['All', 'AI & Data', 'Cloud & Infrastructure', 'Networking', 'Programming', 'Project Management', 'Engineering', 'Language'];
 
 const fmtDate = (iso, precision) =>
   precision === 'year'
