@@ -1,7 +1,6 @@
 import { useMemo, useState } from 'react';
 import useCertificates from '../lib/useCertificates.js';
 import Icon from './Icon.jsx';
-import { storageUrl } from '../lib/supabase.js';
 
 const CATEGORIES = ['All', 'AI & Data', 'Cloud & Infrastructure', 'Networking', 'Programming', 'Project Management', 'Engineering', 'Language'];
 
@@ -10,17 +9,15 @@ const fmtDate = (iso, precision) =>
     ? iso.slice(0, 4)
     : new Date(`${iso}T00:00:00`).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
 
-// Only follow links we expect: files in the certificates bucket and https verify pages.
-// ?v= changes when a certificate is updated, so browsers drop a cached old file.
-// Newer certificates can ship with the site under assets/certificates/ instead.
+// Certificate files ship with the site under assets/certificates/. Older database rows
+// still say certificates/<file> (the retired storage bucket), so map those here too.
+// Only follow links we expect; ?v= changes when a certificate is updated, so browsers drop a cached old file.
 const LOCAL = /^assets\/certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/;
 const safeFile = (p, v) => {
-  if (p && LOCAL.test(p)) return `${p}?v=${v}`;
-  return p && /^certificates\/[a-z0-9-]+\.(pdf|jpg|png)$/.test(p) ? storageUrl(`${p}?v=${v}`) : null;
+  const local = (p || '').replace(/^certificates\//, 'assets/certificates/');
+  return LOCAL.test(local) ? `${local}?v=${v}` : null;
 };
-const thumbUrl = c => (LOCAL.test(c.file_path || '')
-  ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`
-  : storageUrl(`certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}`));
+const thumbUrl = c => (/^[a-z0-9-]+$/.test(c.slug) ? `assets/certificates/thumbs/${c.slug}.jpg?v=${c.issued_on}` : '');
 const safeUrl = u => (u && /^https:\/\//.test(u) ? u : null);
 
 export default function Certificates() {

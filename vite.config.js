@@ -9,8 +9,8 @@ const csp = [
   "default-src 'self'",
   "script-src 'self'",
   "style-src 'self' 'unsafe-inline'",
-  // Certificate thumbnails come from the public certificates bucket only.
-  `img-src 'self' data: ${SUPABASE_URL}/storage/v1/object/public/certificates/`,
+  // Certificate files and thumbnails ship with the site.
+  "img-src 'self' data:",
   "font-src 'self'",
   `connect-src 'self' ${SUPABASE_URL}`,
   "object-src 'none'",

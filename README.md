@@ -22,7 +22,7 @@ All text (experience, skills, certificates and so on) lives in `src/data.js`. Th
 
 ## Backend (Supabase)
 
-Certificates live in the `certificates` table (public read-only). The site renders the bundled `src/certificates.json` instantly and then loads the live rows from Supabase, so to add a certificate: upload the file to the `certificates` storage bucket in Supabase (Storage → certificates) and a 480px thumbnail to `thumbs/<slug>.jpg` in the same bucket, then insert a row whose `file_path` is `certificates/<file>` (also add it to `src/certificates.json` as the offline fallback). The bucket is public for reading by URL only; there are no storage policies, so nobody can list, upload or delete files through the API.
+Certificates are listed in `src/certificates.json` and their files ship with the site in `public/assets/certificates/` (thumbnails in `thumbs/<slug>.jpg`, about 800px wide). To add one, put the file and thumbnail there and add a row with `file_path` `assets/certificates/<file>`. The site also reads the public read-only `certificates` table in Supabase and merges in any bundled rows the database lacks, so the list works even when Supabase is asleep.
 
 
 The contact form saves messages to the `contact_messages` table in the Supabase project `Anas_Eddanfor`. Visitors can only insert; reading happens in the Supabase dashboard (**Table Editor → contact_messages**). The schema is in `supabase/migrations/`.
